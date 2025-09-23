@@ -18,15 +18,31 @@ function agregarAmigo() {
     //añadimos el nombre a la lista
     amigos.push(nombre);
     
-    //Mostramos el nombre en la lista
-    const lista = document.getElementById("listaAmigos");
-    const li = document.createElement("li");
-    li.textContent = nombre;
-    lista.appendChild(li);
-
     //limpiar el input y devolver foco
     input.value= "";
     input.focus();
+    
+    //llamamos a la funcion mostrar mostrarAmigos
+    mostrarAmigos();
 
+}
+
+
+function mostrarAmigos() {
+    //obtenemos la lista del HTML 
+    let lista =document.getElementById("listaAmigos");
+    
+
+    // limpia el contenido para evitar duplicados al actualizar
+    lista.innerHTML = "" ;
+
+    // recorremos el array "amigos" y crea un elemento para cada nombre 
+    for (let i = 0; i < amigos.length; i++) {
+        let li = document.createElement("li");
+        li.textContent= amigos[i];
+        
+        //agregar nuevo elemento a la lista en el HTML
+        lista.appendChild(li);        
+    }
 }
 
