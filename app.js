@@ -46,3 +46,19 @@ function mostrarAmigos() {
     }
 }
 
+function sortearAmigo() {
+    //validar que el array no este vacio
+    if (amigos.length < 2){
+        alert("se necesitan al menos dos personas para poder sortear");
+        return; 
+    }
+    //generamos un indice aleatorio y obtenemos el nombre 
+    let numeroSorteado = Math.floor(Math.random()*amigos.length);
+    let amigosSorteado  = amigos[numeroSorteado];
+
+    // Mostrar el resultado en el HTML
+    let resultado = document.getElementById("resultado");
+    resultado.innerHTML = amigosSorteado;
+
+}
+
